@@ -1,0 +1,31 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py --input-path data/raw/weatherAUS.csv --output-dir data/prepared --params params.yaml
+    deps:
+      - data/raw/weatherAUS.csv
+      - src/prepare.py
+    params:
+      - split.test_size
+      - split.random_state
+      - dataset.target_column
+    outs:
+      - data/prepared
+
+  train:
+    cmd: python src/train.py --input-dir data/prepared --model-dir models --reports-dir reports --params params.yaml
+    deps:
+      - data/prepared
+      - src/train.py
+    params:
+      - model.model_type
+      - model.random_state
+      - model.n_estimators
+      - model.max_depth
+      - mlflow.experiment_name
+      - mlflow.run_name
+      - metadata.author
+      - metadata.dataset_version
+      - metadata.dataset_name
+    outs:
+      - models
+      - reports

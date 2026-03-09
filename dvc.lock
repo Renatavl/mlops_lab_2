@@ -1,0 +1,60 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py --input-path data/raw/weatherAUS.csv --output-dir
+      data/prepared --params params.yaml
+    deps:
+    - path: data/raw/weatherAUS.csv
+      hash: md5
+      md5: a65cf8b8719b1a65db4f361eeec18457
+      size: 14094055
+    - path: src/prepare.py
+      hash: md5
+      md5: f2a972daa162604ec5adaf7cacce0d0b
+      size: 4897
+    params:
+      params.yaml:
+        dataset.target_column: RainTomorrow
+        split.random_state: 42
+        split.test_size: 0.2
+    outs:
+    - path: data/prepared
+      hash: md5
+      md5: b68878ba26d495557d59789441c6c243.dir
+      size: 16001730
+      nfiles: 3
+  train:
+    cmd: python src/train.py --input-dir data/prepared --model-dir models 
+      --reports-dir reports --params params.yaml
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: b68878ba26d495557d59789441c6c243.dir
+      size: 16001730
+      nfiles: 3
+    - path: src/train.py
+      hash: md5
+      md5: 4ba57b10ac8c90a67f95fc1a5a6c54c3
+      size: 9632
+    params:
+      params.yaml:
+        metadata.author: Student
+        metadata.dataset_name: Rain in Australia
+        metadata.dataset_version: v1
+        mlflow.experiment_name: Rain_Australia_Classification
+        mlflow.run_name: dvc_rf_pipeline
+        model.max_depth: 12
+        model.model_type: random_forest
+        model.n_estimators: 200
+        model.random_state: 42
+    outs:
+    - path: models
+      hash: md5
+      md5: 67986565dfc5a9157488c8434f43e822.dir
+      size: 41417483
+      nfiles: 1
+    - path: reports
+      hash: md5
+      md5: 97ed61d9eb272338c669d32904d11978.dir
+      size: 62928
+      nfiles: 3

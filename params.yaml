@@ -1,0 +1,22 @@
+dataset:
+  target_column: RainTomorrow
+
+split:
+  test_size: 0.2
+  random_state: 42
+
+model:
+  model_type: random_forest
+  random_state: 42
+  n_estimators: 200
+  max_depth: 12
+
+mlflow:
+  tracking_uri: null
+  experiment_name: Rain_Australia_Classification
+  run_name: dvc_rf_pipeline
+
+metadata:
+  author: Student
+  dataset_version: v1
+  dataset_name: Rain in Australia
